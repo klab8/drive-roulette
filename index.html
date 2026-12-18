@@ -1,0 +1,47 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081f29">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self' 'unsafe-inline';img-src data:;base-uri 'none';form-action 'none'">
+<title>Drive Roulette ｜ 近畿ドライブ抽選マップ</title>
+<link rel="stylesheet" href="./style.css"></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#ffcc64"/><circle cx="24" cy="24" r="17" stroke="#0c2832" stroke-width="3"/><path d="M8 21Q24 14 40 21L39 25Q28 25 27 40H21Q20 25 9 25Z" fill="#0c2832"/><circle cx="24" cy="23" r="4" fill="#ffcc64"/></svg>Drive Roulette</div><div class="by">KLAB8 <span>/</span> KINKI</div><button id="help" class="plain">使い方・出典</button></header>
+<main>
+<section class="settings">
+<p class="kicker">KINKI ROAD TRIP</p><h1>どこまで走ろう<span>？</span></h1>
+<p class="intro">距離を決めて、円のふちにある目的地を抽選。</p>
+<div class="pair"><label>府県<select id="pref"></select></label><label>出発する市町村<select id="city"></select></label></div>
+</section>
+<section class="map" id="stage" aria-label="近畿の市町村地図">
+<canvas id="map" aria-label="出発地点からの距離と候補の位置"></canvas>
+<div id="badge">地図を準備中</div>
+<div class="compass" aria-hidden="true">N<svg viewBox="0 0 26 31"><path d="M13 0L24 30L13 24" fill="#f9c665"/><path d="M13 0L2 30L13 24" fill="#fff8dc"/></svg></div>
+<div id="scale"></div><button id="focusCity" aria-label="選んだ市町村に再ズーム"><svg width="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 0v5m0 14v5M0 12h5m14 0h5"/></svg>市町村に寄る</button>
+</section>
+<section class="controls">
+<div class="distance"><label for="radius">半径<span>直線 5〜250 km</span></label><div><output id="value" for="radius">60</output> km</div></div>
+<input type="range" min="5" max="250" step="1" value="60" id="radius" aria-label="半径（キロメートル）">
+<div class="steps"><button id="minus" aria-label="1キロ減らす">−</button><div id="presets"><button>20</button><button>50</button><button>100</button><button>150</button></div><button id="plus" aria-label="1キロ増やす">＋</button></div>
+<p id="zone"></p>
+<button id="spin" class="primary" disabled><svg width="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6H5C10 6 13 18 17 18H22m-3-3 3 3-3 3M2 18H5C10 18 13 6 17 6H22m-3-3 3-3-3-3"/></svg><span id="spinText">行き先を決める</span></button>
+<p class="fine">市役所・町村役場付近が起点です。<br>車で走る距離や所要時間とは異なります。</p>
+</section>
+</main>
+<section class="results"><div class="row"><h2>今回の候補 <span id="count"></span></h2><button id="shuffle" class="plain">候補を入れ替える</button></div><div id="list"></div></section>
+<footer>操作は停車中に。地図は境界を簡略化した概略図です。<br>国土数値情報（行政区域）を加工 ｜ Code for FUKUI ｜ <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></footer>
+<dialog id="result" aria-labelledby="dest"><button class="x" aria-label="閉じる">×</button>
+<p class="kicker" id="type"></p><h2 id="dest"></h2><p id="meta"></p>
+<div id="measure"></div><a class="primary" id="openMap" target="_blank" rel="noopener noreferrer">Google マップで場所を確認</a>
+<button id="again" class="plain">もう一度抽選する</button>
+<p class="fine">地図を開くと目的地の座標がGoogleに送られます。<br>海や山を挟むと大きく迂回する場合があります。<br>営業状況・車でのアクセス・駐車場を確認してね。</p></dialog>
+<dialog id="info" aria-label="使い方と出典"><button class="x" aria-label="閉じる">×</button>
+<h2>使い方と出典</h2>
+<p>三重・滋賀・京都・大阪・兵庫・奈良・和歌山の227市町村から出発地を選びます。水色に光る線が市町村の境界、中心の白い点が役所付近の基準点です。</p>
+<p>指定した直線距離の90〜100%にあるスポットから最大6件を抽出。足りないときだけ80%まで広げます。番号を押すと個別に確認できます。抽選は表示中の候補から等確率です。</p>
+<p>現在地の取得や入力内容の保存はしません。端末内のデータで計算します。地図の外周は目安です。島や徒歩での移動が必要な場所も含みます。案内地点は駐車場や入口とは限りません。</p>
+<h3>地図とスポット</h3>
+<p>国土交通省 <a href="https://nlftp.mlit.go.jp/ksj/">国土数値情報（行政区域）</a>の2021年データを基にした<a href="https://github.com/smartnews-smri/japan-topography">スマートニュースの市区町村データ</a>を加工。政令市の区は市に統合。役所の位置は<a href="https://github.com/code4fukui/localgovjp">Code for FUKUI localgovjp（CC0）</a>を加工。</p>
+<p>スポット・湖岸と田辺市・井手町の起点は <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>。<a href="https://download.geofabrik.de/asia/japan/kansai.html">Geofabrik 近畿版</a>から抽出・分類・簡略化。<a href="./spots.js" download>加工データ</a>は<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>で提供。名称・境界・位置には誤差や更新の遅れがあります。</p></dialog>
+<script src="./kinki.js"></script><script src="./spots.js"></script><script src="./app.js"></script>
+</body></html>
