@@ -244,7 +244,9 @@ function show(i,won){
  $("meta").textContent=a[0]+" "+a[1];
  $("dest").textContent=p.n;
  $("measure").textContent=city[1]+"から直線 "+fmt(p.d)+" km";
- $("openMap").href="https://www.google.com/maps/search/?api=1&query="+p.lat+","+p.lon;
+ const search="https://www.google.com/maps/search/?api=1&query=";
+ $("openMap").href=search+encodeURIComponent(p.lat+","+p.lon);
+ $("openDetails").href=search+encodeURIComponent([a[0],a[1],p.n].join(" "));
  $("again").hidden=picks.length<2;$("again").textContent=won?"もう一度抽選する":"この候補一覧で抽選する";
  $("result").showModal();invalidate()
 }

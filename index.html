@@ -4,7 +4,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self' 'unsafe-inline';img-src data:;base-uri 'none';form-action 'none'">
 <title>Drive Roulette ｜ 近畿ドライブ抽選マップ</title>
-<link rel="stylesheet" href="./style.css"></head>
+<link rel="stylesheet" href="./style.css?v=2.2"></head>
 <body>
 <header><div class="brand"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#ffcc64"/><circle cx="24" cy="24" r="17" stroke="#0c2832" stroke-width="3"/><path d="M8 21Q24 14 40 21L39 25Q28 25 27 40H21Q20 25 9 25Z" fill="#0c2832"/><circle cx="24" cy="23" r="4" fill="#ffcc64"/></svg>Drive Roulette</div><div class="by">KLAB8 <span>/</span> KINKI</div><button id="help" class="plain">使い方・出典</button></header>
 <main>
@@ -32,16 +32,26 @@
 <footer>操作は停車中に。地図は境界を簡略化した概略図です。<br>国土数値情報（行政区域）を加工 ｜ Code for FUKUI ｜ <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></footer>
 <dialog id="result" aria-labelledby="dest"><button class="x" aria-label="閉じる">×</button>
 <p class="kicker" id="type"></p><h2 id="dest"></h2><p id="meta"></p>
-<div id="measure"></div><a class="primary" id="openMap" target="_blank" rel="noopener noreferrer">Google マップで場所を確認</a>
+<div id="measure"></div>
+<div class="mapLinks">
+<a class="primary" id="openMap" target="_blank" rel="noopener noreferrer">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
+Google マップで場所を開く</a>
+<a class="primary" id="openDetails" target="_blank" rel="noopener noreferrer">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+施設情報・口コミを見る</a>
+</div>
 <button id="again" class="plain">もう一度抽選する</button>
-<p class="fine">地図を開くと目的地の座標がGoogleに送られます。<br>海や山を挟むと大きく迂回する場合があります。<br>営業状況・車でのアクセス・駐車場を確認してね。</p></dialog>
+<p class="fine">場所は座標で、施設情報は地域と名前で検索します。<br>同名の施設や駐車場の位置にご注意ください。</p></dialog>
 <dialog id="info" aria-label="使い方と出典"><button class="x" aria-label="閉じる">×</button>
 <h2>使い方と出典</h2>
 <p>三重・滋賀・京都・大阪・兵庫・奈良・和歌山の227市町村から出発地を選びます。水色に光る線が市町村の境界、中心の白い点が役所付近の基準点です。</p>
 <p>指定した直線距離の90〜100%にあるスポットから最大6件を抽出。足りないときだけ80%まで広げます。番号を押すと個別に確認できます。抽選は表示中の候補から等確率です。</p>
 <p>現在地の取得や入力内容の保存はしません。端末内のデータで計算します。地図の外周は目安です。島や徒歩での移動が必要な場所も含みます。案内地点は駐車場や入口とは限りません。</p>
+<h3>Google マップで確認する</h3>
+<p>「場所を開く」は行き先の緯度・経度を、「施設情報・口コミを見る」は行き先の府県・市町村・スポット名を、ボタンを押したときにGoogleへ送ります。同名の施設が出た場合は所在地を確認してください。海や山を挟むと大きく迂回する場合があります。</p>
 <h3>地図とスポット</h3>
 <p>国土交通省 <a href="https://nlftp.mlit.go.jp/ksj/">国土数値情報（行政区域）</a>の2021年データを基にした<a href="https://github.com/smartnews-smri/japan-topography">スマートニュースの市区町村データ</a>を加工。政令市の区は市に統合。役所の位置は<a href="https://github.com/code4fukui/localgovjp">Code for FUKUI localgovjp（CC0）</a>を加工。</p>
-<p>スポット・湖岸と田辺市・井手町の起点は <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>。<a href="https://download.geofabrik.de/asia/japan/kansai.html">Geofabrik 近畿版</a>から抽出・分類・簡略化。<a href="./spots.js" download>加工データ</a>は<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>で提供。名称・境界・位置には誤差や更新の遅れがあります。</p></dialog>
-<script src="./kinki.js"></script><script src="./spots.js"></script><script src="./app.js"></script>
+<p>スポット・湖岸と田辺市・井手町の起点は <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>。<a href="https://download.geofabrik.de/asia/japan/kansai.html">Geofabrik 近畿版</a>から抽出・分類・簡略化。<a href="./spots.js?v=2.4" download>加工データ</a>は<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>で提供。名称・境界・位置には誤差や更新の遅れがあります。</p></dialog>
+<script src="./kinki.js"></script><script src="./spots.js?v=2.4"></script><script src="./app.js?v=2.2"></script>
 </body></html>
