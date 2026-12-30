@@ -269,9 +269,8 @@ $("minus").onclick=()=>setRange(range-1);$("plus").onclick=()=>setRange(range+1)
 for(const b of $("presets").children)b.onclick=()=>setRange(+b.textContent);
 resize();populate($("pref").value,true);new ResizeObserver(resize).observe(canvas)
 
-// KLAB8 public links. No input or result is included in a share URL.
 ;(()=>{
- const host=document.querySelector('footer');
+ const host=document.getElementById('result');
  if(!host)return;
  const url='https://klab8.github.io/drive-roulette/';
  const name=document.title.split(/[｜|]/)[0].trim();
@@ -281,30 +280,21 @@ resize();populate($("pref").value,true);new ResizeObserver(resize).observe(canva
   if(tag==='button')el.type='button';
   parent.append(el);return el
  };
- const open=make('button','URLを共有',host);
- open.className='kl-share';open.setAttribute('aria-haspopup','dialog');
+ const open=make('button','結果画像を保存',host);
+ open.className='kl-save';open.setAttribute('aria-haspopup','dialog');
  const box=make('dialog','',document.body);
- box.id='kl-links';box.setAttribute('aria-labelledby','kl-title');
+ box.id='kl-image';box.setAttribute('aria-labelledby','kl-image-title');
  const close=make('button','閉じる',box);close.onclick=()=>box.close();
- make('h2','公開URLを共有',box).id='kl-title';
- make('p','入力内容や結果は共有されません。',box);
- const field=make('input','',box);field.readOnly=true;field.value=url;field.setAttribute('aria-label','公開URL');
- const row=make('div','',box);
- const copy=make('button','コピー',row);
- for(const [label,prefix] of [['X','https://twitter.com/intent/tweet?url='],['LINE','https://social-plugins.line.me/lineit/share?url=']]){
-  const a=make('a',label,row);a.href=prefix+encodeURIComponent(url);a.target='_blank';a.rel='noopener noreferrer'
- }
+ make('h2','結果画像の保存',box).id='kl-image-title';
  const status=make('p','',box);status.setAttribute('role','status');
- copy.onclick=async()=>{try{await navigator.clipboard.writeText(url);status.textContent='コピーしました。'}catch{field.select();status.textContent='選択したURLをコピーしてください。'}};
- const show=()=>{status.textContent='';box.showModal()};
- open.onclick=show;
+ const show=()=>box.showModal();
  const canvas=make('canvas','',box);canvas.width=1080;canvas.height=600;
  canvas.setAttribute('role','img');
- const download=make('button','結果画像を保存',box);
+ const download=make('button','PNGを保存',box);
  const read=id=>document.getElementById(id)?.textContent.trim()||'';
  const preview=()=>{
   const value=read('dest');
-  canvas.hidden=download.hidden=!value;if(!value)return;
+  canvas.hidden=download.hidden=!value;if(!value){status.textContent='結果が出てから保存できます。';return}
   canvas.setAttribute('aria-label',name+' '+value);
   const g=canvas.getContext('2d');
   g.fillStyle='#141614';g.fillRect(0,0,1080,600);
@@ -317,6 +307,6 @@ resize();populate($("pref").value,true);new ResizeObserver(resize).observe(canva
   if(!blob){status.textContent='画像を作成できませんでした。';return}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='KLAB8-result.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
  });
- open.onclick=()=>{preview();show()};
+ open.onclick=()=>{status.textContent='';preview();show()};
 
 })();
